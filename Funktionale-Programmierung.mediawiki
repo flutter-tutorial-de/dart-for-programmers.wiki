@@ -61,8 +61,9 @@ void main() {
     .fold('females: ', (prevValue, item) => prevValue = (prevValue as String) + ' ' + item.lastname)
   );
   print(list
+    .where((Person person) => person.sex == Sex.male)
     .where((Person person) => person.age > 50)
-    .fold('Older than 50: ', (prevValue, item) => prevValue = (prevValue as String) + ' ' + item.lastname)
+    .fold('Males older than 50: ', (prevValue, item) => prevValue = (prevValue as String) + ' ' + item.lastname)
   );
 }
 </pre>
