@@ -1,0 +1,39 @@
+= Zielsetzung =
+Dieser Kurs soll Programmierern helfen, sich schnell in der Programmiersprache '''Dart''' ausdrücken zu können.
+
+Es wird also wenig an Programmierkonzepten vermittelt, sondern auf Sprachsyntax und spezifische Vorgehensweisen eingegangen.
+
+= Sprachfamilie =
+Dart gehört zu den '''C-Sprachen''', die Syntax ähnelt damit C++ oder Java:
+<pre>int fac(int n){
+  return n <= 1 ? 1 : n * fac(n - 1);
+}
+void main(List<String> args){
+  if (args.isNotEmpty){
+    print(fac(int.parse(args[0])));
+  }
+}
+</pre>
+
+= Grundlegende Eigenschaften =
+
+* Dart ist auf statische Typisierung ausgerichetet, wobei es einen Typ "any" gibt, der eine dynamische Typprüfung zur Laufzeit erlaubt.
+* Dart kann prozedural programmiert werden: Definitionen von Funktionen
+* Größere Projekte werden in Module zerteilt, die in einem Sourcecode-Baum organisiert werden.
+* Dart kann objektorientiert genutzt werden, es wird die übliche Semantik von Klassen mit Vererbung und Kapselung verwendet.
+* Dart kennt Interfaces.
+* Dart kennt generische Typen.
+* In Dart kann elegant funktional programmiert werden: Aufrufketten von Methoden erlauben die Formulierung mittels eines einzigen Ausdrucks, die Containertypen besitzen typische Methoden wie eachOther(), first(), map().
+* Dart-Scripte können mittels Interpreter direkt ausgeführt werden, oder für eine der angebotenen Plattformen kompiliert werden.
+
+= Arbeitsmittel =
+
+Die meisten Beispiele können auf https://dartpad.pad ausprobiert werden. Es braucht also nur einen Browser, keine installierten Programme. Besser geht plattformunabhängig nicht.
+
+= Kapitelübersicht =
+
+* [[Prozedurale Programmierung]]
+* [[Objektorientierung]]
+* [[Funktionale Programmierung]]
+* [[Module]]
+
