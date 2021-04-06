@@ -115,11 +115,13 @@ Es gibt vier verschieden Delimiter für Stringkonstanten:
 Zeile 2 gehört auch dazu
 ''');
   print("""mehrzeilig:
-Zeile 2 gehört auch dazu, darin kann auch ' und " vorkommen.
+Zeile 2 gehört auch dazu, darin kann auch ', " und ''' vorkommen.
 """);
 }
 </pre>
 '''Konvention:''' Der einfache Delimiter ' ist vorzuziehen.
+
+Es gibt '''keinen''' Bedeutungsunterschied zwischen ' und " als Delimiter bzw. zwischen <code>'''</code> und <code>"""</code>.
 
 == String-Interpolation ==
 In Stringkonstanten können die von C bekannten Metazeichen \t (Tabulator, \n (Zeilenwechsel), \r (Zeilenrücklauf) usw. benutzt werden.
