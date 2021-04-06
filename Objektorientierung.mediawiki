@@ -1,0 +1,97 @@
+= Klassen =
+Klassen werden wie in Java bzw. C++ definiert:
+<pre>class Person {
+ String firstname;
+ String lastname;
+ Person(String firstname, String lastname){
+   this.firstname = firstname;
+   this.lastname = lastname;
+ }
+ String name() => '$firstname $lastname';
+}
+class Employee extends Person {
+ int id;
+ Employee(String firstname, String lastname, int id): super(firstname, lastname){
+   this.id = id;
+ }
+  void info() => print('${name()} Id: $id');
+}
+void main(){
+  final person1 = Employee('Adam', 'Miller', 1);
+  final person2 = Employee('Berta', 'Winner', 2);
+  person1.info();
+  person2.info();
+}
+</pre>
+== Datenklassen ==
+Für Klassen, die hauptsächlich der Datenhaltung dienen, gibt es eine abkürzende Schreibweise:
+Es wird als Parameter im Konstruktor die Klassenvariable mit '''this.variable''' referenziert, eine Zuweisung findet automatisch statt.
+Das spart Scheibarbeit und schafft Übersichtlichkeit.
+<pre>class Person {
+ final String firstname;
+ final String lastname;
+ Person(this.firstname, this.lastname);
+ String name() => '$firstname $lastname';
+}
+class Employee extends Person {
+ final int id;
+ Employee(String firstname, String lastname, this.id): super(firstname, lastname);
+  void info() => print('${name()} Id: $id');
+}
+void main(){
+  final person1 = Employee('Adam', 'Miller', 1);
+  final person2 = Employee('Berta', 'Winner', 2);
+  person1.info();
+  person2.info();
+}
+</pre>
+== Zusätzliche Konstruktoren ==
+Der Standardkonstruktor heißt wie die Klasse. Es dürfen weitere Konstruktoren definiert werden, die dann eine "normale" Benennung haben:
+<pre>class Person {
+ final String name;
+ Person(this.name);
+ Person.fromList(List<String> list): this(list[0]);
+}
+void main(){
+  final person1 = Person('Adam');
+  final person2 = Person.fromList(['Berta']);
+  print('p1: ${person1.name} p2: ${person2.name}');
+}
+</pre>
+
+== Statische Elemente ==
+Für Klassen können auch Variablen und Methoden definiert werden, die ohne Instanz einer Klasse auskommen.
+Als Beispiel dient die Implementierung des '''Singleton'''-Designpatterns:
+<pre>class Cache {
+  List<String> list;
+  static Cache instance;
+  static void init(){
+    instance = Cache._internal();
+  }
+  factory Cache() => instance;
+  Cache._internal(){
+    list = <String>[]; 
+  }
+  void add(String s) => list.add(s);
+  void out(){
+    list.forEach(print);
+  }
+}
+void main(){
+  Cache.init();
+  final cache = Cache();
+  cache.add('Hello');
+  final cache2 = Cache();
+  cache2.out();
+}
+</pre>
+
+= Interfaces =
+Jede Klasse kann als Interface benutzt werden. Die abgeleitete Klasse muss dann alle Methoden überschreiben:
+<pre>class D implements A, B, C {
+  @override
+  void doIt(){
+    // ...
+  }
+}
+</pre>
