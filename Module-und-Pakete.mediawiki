@@ -1,0 +1,48 @@
+= Zielsetzung =
+Größere Projekte werden auf verschieden Quellcode-Dateien verteilt, oft für jede Klasse eine Datei.
+Jede Quellcodedatei ist ein '''Modul'''.
+
+Um in einer Datei die Definitionen eines Moduls bekannt zu machen, muss dieses Modul importiert werden.
+
+Eine Menge von Modulen kann zu einem '''Paket''' zusammengefasst werden.
+
+Man kann auch ganze Pakete importieren.
+
+= Pakete der Dart-Laufzeitumgebung =
+Die Laufzeitumgebung von Dart bringt viele Klassen und Funktionen mit. Damit ein compiliertes Programm 
+aber hauptsächlich nur die Teile enthält, die auch benötigt werden, sind diese Definitionen in verschiedene
+Pakete aufgeteilt.
+
+* dart:async - Asynchrone Programmierung.
+* dart:collection - Weitere Container, z. B. doppelt verlinkte Listen.
+* dart:convert - Datenconvertierung, z. B. Bytes nach UTF-8.
+* dart:core - Das einzige Paket, das immer vorhanden ist, auch ohne Import: Enthält z. B. die Klasse String.
+* dart:math - Mathematische Funktionen, z. B. sin().
+* dart:io - Dateien, Verzeichnisse, Sockets...
+* dart:isolate - Parallelausführung ("Threads").
+* dart:html - Funktionen für die HTML-Bearbeitung, z. B. DOM-Elementypen.
+
+= Beispiel für Einbindung eines Paketes =
+<pre>import 'dart:math';
+void main(){
+  print('sin(45°): ${sin(pi/4)}');
+}
+</pre>
+Um Namenskonflikte zu vermeiden, kann ein Namensraumidentifikator eingesetzt werden, <code>as mx</code>: 
+<pre>import 'dart:math' as mx;
+void main(){
+  print('sin(45°): ${mx.sin(mx.pi/4)}');
+}
+</pre>
+= Beispiel =
+Ein typisches Beispielsprojekt hat folgende Dateistruktur:
+<pre>lib
+ |- src
+     |- helper
+          |- string_utils.dart
+          |- converters.dart
+     |- persistence
+          |- file_persistence.dart
+          |- db_persistence.dart
+</pre>
+
