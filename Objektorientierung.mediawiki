@@ -95,3 +95,20 @@ Jede Klasse kann als Interface benutzt werden. Die abgeleitete Klasse muss dann 
   }
 }
 </pre>
+= Enums =
+<pre>enum LogLevel { critical, error, warning, info, fine, debug }
+void main(){
+  final level = LogLevel.critical;
+  final message = 'attention';
+  switch(level){
+  case LogLevel.critical:
+  case LogLevel.error:
+  case LogLevel.warning:
+    print("+++ $message");
+    break;
+  default:
+    break;
+  }
+  print(LogLevel.values);
+}
+</pre>
