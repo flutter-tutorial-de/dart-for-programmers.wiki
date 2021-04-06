@@ -59,6 +59,24 @@ void main(){
 }
 </pre>
 
+== Setter und Getter ==
+Es gibt eine elegante Syntax zum Definieren von Settern und Gettern:
+<pre>class Person {
+ final String firstname;
+ final String lastname;
+ int _birthYear;
+ Person(this.firstname, this.lastname);
+ String get name => '$firstname $lastname';
+ set age (int value) => _birthYear = DateTime.now().year - value; 
+ int get age => DateTime.now().year - _birthYear;
+}
+void main(){
+  final person1 = Person('Adam', 'Miller');
+  person1.age = 39;
+  print('p1: ${person1.name} age: ${person1.age}');
+}
+</pre>
+
 == Statische Elemente ==
 Für Klassen können auch Variablen und Methoden definiert werden, die ohne Instanz einer Klasse auskommen.
 Als Beispiel dient die Implementierung des '''Singleton'''-Designpatterns:
