@@ -23,7 +23,7 @@ Es ist kein '''return'''-Statement nötig: das Ergebnis ist immer der einzige Au
 == Optionale Parameter ==
 Optionale Parameter werden in eckige Klammern geschrieben, wobei diese immer am Ende der Parameterliste stehen müssen:
 
-* Hinweis: auf [dartpad.dev] muss der Schalter "Null-Safety" (am Seitenende) ausgeschaltet sein.
+* Hinweis: auf [https://dartpad.dev] muss der Schalter "Null-Safety" (am Seitenende) ausgeschaltet sein.
 <pre>String join(String s1, String s2, [String s3, String s4]){
   return s1 + s2 + (s3 ?? '') + (s4 ?? '');
 }
@@ -103,5 +103,44 @@ Es gibt die üblichen Anweisungen in C-Syntax:
   case '==':
     print('Vergleich');
     break;
+}
+</pre>
+
+= String-Konstanten =
+Es gibt vier verschieden Delimiter für Stringkonstanten:
+<pre>void main() {
+  print('Normaler String');
+  print("String mit einem ' darin");
+  print('''mehrzeilig:
+Zeile 2 gehört auch dazu
+''');
+  print("""mehrzeilig:
+Zeile 2 gehört auch dazu, darin kann auch ' und " vorkommen.
+""");
+}
+</pre>
+'''Konvention:''' Der einfache Delimiter ' ist vorzuziehen.
+
+== String-Interpolation ==
+In Stringkonstanten können die von C bekannten Metazeichen \t (Tabulator, \n (Zeilenwechsel), \r (Zeilenrücklauf) usw. benutzt werden.
+
+In einer Stringkonstanten können Ausdrücke eingebettet werden. Variable können mit '$' Variablenname angegeben werden, kompliziertere
+Ausdrücke werden mit '${' Ausdruck '}' notiert:
+<pre>void main() {
+  final name = 'Hans';
+  final now = DateTime.now().year;
+  final birthYear = 1998;
+  final income = 50000;
+  print('Name: $name Geboren: $birthday Alter: ${now - birthYear} Einkommen: $income \$');
+}
+</pre>
+Die Interpolation (Metazeichen und Ausdrücke) kann ausgeschaltet werden, indem vor der Konstanten ein r ("raw") plaziert wird.
+Dies wird besonders bei regulären Ausdrücken angewendet, da dort häufig Backslashes vorkommen:
+<pre>void main() {
+  final regExpDate = RegExp(r'^\d{2}.\d{2}.\d{4}$');
+  void test(String date) => print(
+      '$date: ' + (regExpDate.firstMatch(date) == null ? 'falsch' : 'korrekt'));
+  test('03.02.2020');
+  test('am 3.02.2020');
 }
 </pre>
