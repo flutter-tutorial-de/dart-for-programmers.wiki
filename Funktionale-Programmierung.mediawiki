@@ -1,0 +1,69 @@
+= Generische Typen =
+'''Dart''' kennt generische Typen. Die Notation ist ähnlich wie in Java:
+<pre>void main() {
+  List<String> names = ['adam', 'bob', 'charly'];
+  List<int> ids = [40, 90, 22];
+  Hash<String, int> ageOfPersons = { 'adam': 40, 'berta': 31, 'charly': 19 };
+  for (var name in names){
+    print(name);
+  }
+  print(ids[2]);
+  print(ageOfPersons['berta']);
+}
+</pre>
+Und jetzt ein Beispiel für das Definieren einer generischen Klasse:
+<pre>class Container<T> {
+  List<T> list = [];
+  void add(T item) => list.add(item);
+  void out() => list.forEach(print);
+}
+void main(){
+  final container = Container<double>();
+  container.add(3.1415);
+  container.add(-22.33);
+  container.out();
+  final container2 = Container<String>();
+  container2.add('Joe');
+  container2.add('Doodle');
+  container2.out();
+}
+</pre>
+
+= Vordefinierte Container =
+Es gibt alle wichtigen generischen Containerklassen, die für funktionale Programmierung nützlich sind:
+* List: Dynamisches Array
+* Map: Assoziatives Array
+* Set: Menge (jedes Element nur einmal vorhanden)
+* Queue: Dynamisches Array, effizient bei Modifikationen an beiden Enden
+
+= Beispiele für verkettete Methoden =
+<pre>enum Sex { female, male, diverse }
+class Person {
+ final String firstname;
+ final String lastname;
+ final int birthYear;
+ final Sex sex;
+ Person(this.firstname, this.lastname, this.birthYear, this.sex);
+ String get name => '$firstname $lastname';
+ int get age => DateTime.now().year - birthYear;
+}
+void main() {
+  final list = [
+    Person('Janis', 'Joplin', 1943, Sex.female),
+    Person('Jimmy', 'Hendrix', 1942, Sex.male),
+    Person('Pete', 'Seeger', 1919, Sex.male),
+    Person('Amy', 'Winehouse', 1983, Sex.female),
+  ];
+  print('count: ${list.length}');
+  print('first male: ' + list.firstWhere((person) => person.sex == Sex.male).lastname);
+  print(list
+    .where((Person person) => person.sex == Sex.female)
+    .fold('females: ', (prevValue, item) => prevValue = (prevValue as String) + ' ' + item.lastname)
+  );
+  print(list
+    .where((Person person) => person.age > 50)
+    .fold('Older than 50: ', (prevValue, item) => prevValue = (prevValue as String) + ' ' + item.lastname)
+  );
+}
+</pre>
+  
