@@ -1,0 +1,107 @@
+= Funktionen =
+
+Funktionen haben
+* einen Ergebnistyp (kann auch '''void''' sein)
+* einen Namen (per Konvention in Kleinschreibung)
+* eine evt. leere Parameterliste
+
+<pre>double circleArea(double radius){
+  return radius*radius*3.14159265;
+}
+void main(){
+  print(circleArea(3.5));
+}
+</pre>
+Es gibt eine Kurzschreibweise, wenn der Funktionsrumpf aus genau einer Anweisung besteht:
+<pre>double circleArea(double radius) => radius*radius*3.14159265;
+void main(){
+  print(circleArea(3.5));
+}
+</pre>
+Es ist kein '''return'''-Statement nötig: das Ergebnis ist immer der einzige Ausdruck im Rumpf.
+
+== Optionale Parameter ==
+Optionale Parameter werden in eckige Klammern geschrieben, wobei diese immer am Ende der Parameterliste stehen müssen:
+
+* Hinweis: auf [dartpad.dev] muss der Schalter "Null-Safety" (am Seitenende) ausgeschaltet sein.
+<pre>String join(String s1, String s2, [String s3, String s4]){
+  return s1 + s2 + (s3 ?? '') + (s4 ?? '');
+}
+void main(){
+  print(join('a', 'b'));
+  print(join('a', 'b', 'c', 'd'));
+}
+</pre>
+
+== Benannte Parameter ==
+Benannte Parameter werden in geschweifte Klammern geschrieben, wobei diese immer am Ende der Parameterliste stehen müssen:
+
+* Hinweis: auf [dartpad.dev] muss der Schalter "Null-Safety" (am Seitenende) ausgeschaltet sein.
+<pre>String join(String s1, String s2, {String s3, String s4}){
+  return s1 + s2 + s1 + s2 + (s3 ?? '') + (s4 ?? '');
+}
+void main(){
+  print(join('a', 'b'));
+  print(join('a', 'b', s3: 'c', s4: 'd'));
+}
+</pre>
+
+== Mischung optionale und benannte Parameter ==
+Eine Mischung (gleichzeitige Verwendung) von optionalen und benannten Parametern ist nicht erlaubt.
+
+= Variablen =
+Dart unterscheidet drei Klassen von Variablen:
+* Konstanten, deren Wert zur Kompilierzeit erzeugt und nicht mehr geändert werden kann.
+* Unveränderliche, deren Wert bei der ersten Zuweisung festgelegt wird und nicht mehr geändert werden kann.
+* Veränderliche, deren Wert (nicht Typ!) zur Laufzeit geändert werden kann
+<pre>const pi = 3.14159265;
+final String delimiter = line.trim();
+var ix = 0;
+</pre>
+'''Hinweis''' zu final: Wird einer Variablen ein Objekt (Instanz einer Klasse) zugewiesen, darf sich das Objekt (der "Inhalt") ändern.
+<pre>void main() {
+  final list = <String>[];
+  list.add('Hello');
+}
+</pre>
+Wie in statisch typisierten Sprachen üblich besitzt eine Variable genau einen Datentyp, der zur Laufzeit nicht geändert werden kann.
+Dieser Typ muss nicht angegeben werden, wenn Dart den Typ selber ermitteln kann.
+<pre>final ix = 0; // int
+final delimiter = line.trim(); // String
+var ix = 0;
+</pre>
+
+= Statements =
+Es gibt die üblichen Anweisungen in C-Syntax:
+<pre>void main(){
+  for (var ix=0; ix < 3; ix++){
+    if (ix == 0){
+      print('start');
+    }
+    print(ix);
+  }
+  var counter = 1;
+  while (counter < 1000){
+    counter *= 2;
+  }
+  print('Kleinste 2-er-Potenz über 1000: ' + counter.toString());
+  switch(counter){
+  case 1024: 
+    print('stimmt');
+    break;
+  default:
+    print('falsch');
+    break;
+  }
+}
+</pre>
+'''Hinweis:''' Das '''switch'''-Statement lässt auch Strings als Selektor zu:
+<pre>switch(token){
+  case '(':
+    print('Klammer');
+    break;
+  case '==':
+    print('Vergleich');
+    break;
+}
+</pre>
