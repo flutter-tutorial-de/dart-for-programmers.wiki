@@ -18,7 +18,7 @@ void main(List<String> args){
 = Grundlegende Eigenschaften =
 
 * Dart ist auf statische Typisierung ausgerichetet, wobei es einen Typ "any" gibt, der eine dynamische Typprüfung zur Laufzeit erlaubt.
-* Dart kann prozedural programmiert werden: Definitionen von Funktionen
+* Dart kann prozedural programmiert werden: Definitionen von Funktionen.
 * Größere Projekte werden in Module zerteilt, die in einem Sourcecode-Baum organisiert werden.
 * Dart kann objektorientiert genutzt werden, es wird die übliche Semantik von Klassen mit Vererbung und Kapselung verwendet.
 * Dart kennt Interfaces.
