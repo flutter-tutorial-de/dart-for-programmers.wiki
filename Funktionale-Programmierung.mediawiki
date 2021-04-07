@@ -36,6 +36,29 @@ Es gibt alle wichtigen generischen Containerklassen, die für funktionale Progra
 * Set: Menge (jedes Element nur einmal vorhanden)
 * Queue: Dynamisches Array, effizient bei Modifikationen an beiden Enden
 
+= Callback-Funktionen und anonyme Funktionen =
+'''Dart''' bietet das mächtige Mittel Callback-Funktionen an: 
+Als Parameter wird eine Funktionssignatur namens <code>predicate</code> angegeben.
+Diese Callbackfunktion kann mit einer "normalen" Funktion mit passender Signatur oder mit einer anonymen Funktion definiert werden:
+<pre>List<String> filter(List<String> list, bool predicate(String item)){
+  final rc = <String>[];
+  for (var item in list){
+    if (predicate(item)){
+       rc.add(item);
+    }
+  }
+  return rc;
+}
+bool containsA(String item) => item.toLowerCase().contains('a');
+void main(){
+  final list = <String>['Amazonas', 'Donau', 'Missisippi', 'Nil'];
+  // "normale" Funktion containsA() als Callback:
+  print('Contains "a": ' + filter(list, containsA).toString());
+  // anonyme Funktion als Callback:
+  print('Length is larger than 5: ' + filter(list, (String item) => item.length > 5).toString());
+}
+</pre>
+
 = Beispiele für verkettete Methoden =
 <pre>enum Sex { female, male, diverse }
 class Person {
