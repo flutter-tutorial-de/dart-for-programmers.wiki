@@ -35,5 +35,5 @@ Die meisten Beispiele können auf https://dartpad.pad ausprobiert werden. Es bra
 * [[Prozedurale Programmierung]]
 * [[Objektorientierung]]
 * [[Funktionale Programmierung]]
-* [[Module]]
+* [[Module und Pakete]]
 
