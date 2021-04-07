@@ -2,5 +2,5 @@
 * [[Prozedurale Programmierung]]
 * [[Objektorientierung]]
 * [[Funktionale Programmierung]]
-* [[Module]]
+* [[Module und Pakete]]
 
