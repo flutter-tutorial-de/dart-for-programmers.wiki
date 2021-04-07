@@ -40,9 +40,27 @@ Ein typisches Beispielsprojekt hat folgende Dateistruktur:
  |- src
      |- helper
           |- string_utils.dart
-          |- converters.dart
+          |- validators.dart
      |- persistence
+          |- persistence.dart
           |- file_persistence.dart
           |- db_persistence.dart
+main.dart
 </pre>
+Um beispielsweise das Modul persistence.dart im Modul file_persistence.dart bekannt zu machen,
+muss am Anfang der Datei file_persistence.dart stehen:
+<pre>import 'persistence.dart';
+</pre>
+Jetzt binden wir das Modul string_utils.dart in das Modul file_persistence ein:
+<pre>import '../helper/string_utils.dart';
+</pre>
+In das Hauptprogramm main.dart holen wir die alle anderen Module:
+<pre>import 'src/helper/string_utils.dart';
+import 'src/helper/validators.dart';
+import 'src/persistence/file_persistence.dart';
+import 'src/persistence/db_persistence.dart';
+</pre>
+'''Hinweis:''' das Verzeichnis '''lib''' wird nicht angegeben.
+
+
 
