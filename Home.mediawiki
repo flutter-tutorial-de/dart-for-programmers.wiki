@@ -37,3 +37,7 @@ Die meisten Beispiele können auf https://dartpad.pad ausprobiert werden. Es bra
 * [[Funktionale Programmierung]]
 * [[Module und Pakete]]
 
+= Weitere Tutorials =
+* [https://github.com/flutter-tutorial-de/dart-basics-tutorial/wiki Dart für Anfänger]
+* [https://github.com/flutter-tutorial-de/dart-programming/wiki Erweiterte Programmierkenntnisse]
+
