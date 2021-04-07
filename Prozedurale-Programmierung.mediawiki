@@ -93,6 +93,14 @@ Es gibt die üblichen Anweisungen in C-Syntax:
     print('falsch');
     break;
   }
+  counter = 1;
+  do {
+    counter *= 2;
+  } while(counter < 1000*1000);
+  print('Kleinste 2-er-Potenz über 1 Mio: ' + counter.toString());
+  for (var item in ['a', 'e', 'i', 'o', 'u']){
+    print(item);
+  }
 }
 </pre>
 '''Hinweis:''' Das '''switch'''-Statement lässt auch Strings als Selektor zu:
@@ -144,5 +152,25 @@ Dies wird besonders bei regulären Ausdrücken angewendet, da dort häufig Backs
       '$date: ' + (regExpDate.firstMatch(date) == null ? 'falsch' : 'korrekt'));
   test('03.02.2020');
   test('am 3.02.2020');
+}
+</pre>
+
+= Exceptions =
+<pre>try {
+  breedMoreLlamas();
+} on OutOfLlamasException {
+  buyMoreLlamas();
+} on Exception catch (e) {
+  print('Unknown exception: $e'); // Anything else that is an exception
+} catch (e, stacktrace) {
+  print('Something really unknown: $e $stacktrace'); // No specified type, handles all
+  rethrow; // throw the same exception again
+} finally {
+  cleanUp();
+}
+throw ArgumentError('not an int');
+class MyException implements Exception{
+  String message;
+  MyException(this.message);
 }
 </pre>
