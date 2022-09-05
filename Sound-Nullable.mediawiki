@@ -1,0 +1,62 @@
+= Überblick =
+Seit Version 2 gibt es in Dart die Möglichkeit, Datentypen "mit oder ohne <code>null</code>" zu definieren.
+
+Bei Typen "ohne <code>null</code>" ist eine Zuweisung von null nicht möglich. Das wird vom Compiler überwacht.
+
+Bei Instanzen von Klassen ist ein Typ "ohne <code>null</code>" praktisch: Es kann immer auf die Komponenten der Klasse zugegriffen werden, ohne dass vorher eine Prüfung auf <code>null</code> notwendig ist.
+
+= Notation =
+Standardmäßig sind Typen "ohne <code>null</code>".
+
+Wird ein Typ "mit <code>null</code>" gebraucht, muss an die Typbezeichnung ein '?' angehängt werden:
+<pre>int? count; // null
+List<String>? list;
+List<String?> list2 = [null];
+</pre>
+* In der Liste list1 können keine <code>null</code>-Werte stehen. list kann den Wert <code>null</code> annehmen.
+* In der Liste list2 können Strings oder <code>null</code> gespeichert werden. list2 selber darf nicht <code>null</code> sein.
+
+= <code>null</code>-Prüfung =
+Normalerweise weiß der Compiler, ob null zulässig ist oder nicht:
+<pre>int count; // Compilerfehler
+</pre>
+Der Compiler bemängelt zu recht, dass die Variable nicht initialisiert ist.
+<pre>class Person {
+  final String name;
+  final int id;
+  Person(this.name, this.id);
+}
+Person person = Person('Joe', 1);
+if (person != null){ // Compilerhinweis
+  print(person.name;
+}
+Person? person2; // automatisch mit null initialisiert.
+if (testAny()){
+  person2 = Person('Admin', 999);
+}
+print(person2.name); // Compilerfehler
+if (person2 != null){
+  print(person2.id); // kein Compilerfehler
+}
+</pre>
+Der Compiler weißt darauf hin, dass <code>person</code> niemals <code>null</code> sein kann, also die Bedingung <code>person != null</code> immer erfüllt ist.
+
+Andererseits ist der Zugriff auf <code>person2.name</code> unsicher und damit nicht erlaubt. Es nicht sicher ob <code>testAny()</code> true liefert und damit <code>person2</code> mit einer Klasseninstanz belegt ist. 
+
+Beim Zugriff auf person.id (vorletzte Zeile) weiß der Compiler, dass person2 nicht <code>null</code> sein kann, da vorher die entsprechende Prüfung erfolgt ist.
+
+= Ausschaltung der null-Prüfung =
+In manchen Fällen weiß der Programmierer mehr als der Compiler. Er kann dann angeben, dass die Variable nicht <code>null</code> ist,
+indem hinter der Variablen ein '!' geschrieben wird:
+<pre>
+Person? person;
+var first = true;
+while(isValid()){
+  if (first){
+    person = Person('guest', 998);
+    first = false;
+  }
+  print(person!.name); // <====== Zusicherung, dass person nicht null ist
+}
+</pre>
+Zur Laufzeit findet bei mit '!' markierten Ausdrücken eine <code>null</code>-Überprüfung statt. Ist die Referenz doch einmal null, bricht das Programm mit Laufzeitfehler ab.
