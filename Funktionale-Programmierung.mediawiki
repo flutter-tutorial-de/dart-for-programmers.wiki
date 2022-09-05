@@ -38,9 +38,9 @@ Es gibt alle wichtigen generischen Containerklassen, die für funktionale Progra
 
 = Callback-Funktionen und anonyme Funktionen =
 '''Dart''' bietet das mächtige Mittel Callback-Funktionen an: 
-Als Parameter wird eine Funktionssignatur namens <code>predicate</code> angegeben.
+Als Parameter wird eine Funktionssignatur namens <code>Function predicate</code> angegeben.
 Diese Callbackfunktion kann mit einer "normalen" Funktion mit passender Signatur oder mit einer anonymen Funktion definiert werden:
-<pre>List<String> filter(List<String> list, bool predicate(String item)){
+<pre>List<String> filter(List<String> list, bool Function predicate(String item)){
   final rc = <String>[];
   for (var item in list){
     if (predicate(item)){
@@ -58,6 +58,73 @@ void main(){
   print('Length is larger than 5: ' + filter(list, (String item) => item.length > 5).toString());
 }
 </pre>
+
+= Wichtige Methoden der Standardcontainer für funktionale Programmierung =
+== Container List ==
+* '''length''': Anzahl Elemente
+* '''reversed()''': dreht Reihenfolge um:
+<pre>print(['x', 'a', 'z'].reverse()); // ['z', 'a', 'x']
+</pre>
+* '''first()''': liefert das erste Element. Analog '''last()'''.
+* '''last()''': liefert das letzte Element.
+* '''isEmpty()'' und '''isNotEmpty()''': Liefert, ob Liste leer bzw. nicht leer ist.
+* '''firstWhere(bool Function test(T element), T Function(T E) orElse)''': liefert das erste Element, für das <code>test</code> true liefert, oder Ergebnis von orElse().
+** Analog: '''lastWhere()'''
+<pre>final numbers =  [1, 2, 3, 5, 6, 7];
+var result = numbers.firstWhere((element) => element.isEven); // 1
+result = numbers.firstWhere((element) => element > 5); // 6
+result = numbers.firstWhere((element) => element > 10, orElse: () => -1); // -1
+</pre>
+* '''fold(T initialValue, T Function (T previousValue, T element))''': Bildet aus allen Elementen einen Wert (z.B. Summe).
+<pre>final numbers =  [10, 2, 5, 0.5];
+const initialValue = 100.0;
+final result = numbers.fold (initialValue, (previousValue, element) => previousValue + element);
+print(result); // 117.5
+</pre>
+* '''foreach(Function (T element))''': führt Callback für jedes Element aus.
+<pre>['joe', 'eve', 'jan'].foreach(print); // "joe\neve\njan\n"
+</pre>
+* '''indexWhere(bool Function test(T element), int start)''': Liefert Index des ersten Elements, das mindestens Index start hat und für das test() true liefert.
+** Analog: lastIndexWhere()
+<pre>final notes =  ['do', 're', 'mi', 're'];
+final first = notes.indexWhere((note) => note.startsWith('r')); // 1
+final second = notes.indexWhere((note) => note.startsWith('r'), 2); // 3
+</pre>
+* '''reduce(T Function combine(T previous, T current)''': Bildet aus allen Werten der Liste einen Wert. 
+** Unterschied zu fold(): Mindestens ein Element muss vorhanden sein.
+** Initialwert ist nicht frei wählbar, ist immer der Wert des ersten Elements.
+<pre>final numbers =  [10, 2, 5, 0.5];
+final result = numbers.reduce((value, element) => value + element);
+print(result); // 17.5
+</pre>
+* '''removeWhere(bool Function test(T element))''': Entfernt die Elemente, für die test() true liefert.
+** Analog: '''retainWhere()''': Löscht die Elmente, für die test() false liefert.
+<pre>final numbers =  ['one', 'two', 'three', 'four'];
+numbers.removeWhere((item) => item.length == 3);
+print(numbers); // [three, four]
+</pre>
+* '''singleWhere(bool Function test(T element), T Function orElse())''': Liefert das einzige Element, für das test() true liefert. Gibt es mehr, erfolgt Exception StateError. Wenn nichts gefunden wird, wird Ergebnis von orElse() geliefert, oder StateError (wenn kein orElse angegeben).
+<pre>final numbers =  [2, 2, 10];
+var result = numbers.singleWhere((element) => element > 5); // 10
+result = numbers.singleWhere((element) => element == 1, orElse: () => -1); // -1
+result = numbers.singleWhere((element) => element == 2); // StateError
+</pre>
+* '''map(Funktion create(T element)''': Erzeugt eine neue Liste von Elementen, die create() aus den "alten" Elementen erzeugt.
+<pre>final lengths = ['eve', 'adam', 'charly'].map((e) => e.length); // [3, 4, 6]
+</pre>
+* '''skipWhile(bool Function test(T element))''': Liefert Teilliste: ab dem ersten Element, für das test() false liefert.
+** Analog: takeWhile(): Liefert Teilliste: bis zu dem ersten Element, für das test() false liefert.
+<pre>final numbers =  [1, 2, 3, 5, 6, 7];
+var result = numbers.skipWhile((x) => x >= 5); // (5, 6, 7)
+result = numbers.skipWhile((x) => x != 3); // (3, 5, 6, 7)
+result = numbers.skipWhile((x) => x != 4); // ()
+result = numbers.skipWhile((x) => x.isOdd); // (2, 3, 5, 6, 7)
+result = numbers.takeWhile((x) => x < 5); // (1, 2, 3)
+result = numbers.takeWhile((x) => x == 3); // (1, 2)
+result = numbers.takeWhile((x) => x != 4); // (1, 2, 3, 5, 6, 7)
+result = numbers.takeWhile((x) => x.isEven); // (1)
+</pre>
+
 
 = Beispiele für verkettete Methoden =
 <pre>enum Sex { female, male, diverse }
