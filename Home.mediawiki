@@ -17,13 +17,13 @@ void main(List<String> args){
 
 = Grundlegende Eigenschaften =
 
-* Dart ist auf statische Typisierung ausgerichetet, wobei es einen Typ "any" gibt, der eine dynamische Typprüfung zur Laufzeit erlaubt.
+* Dart ist auf statische Typisierung ausgerichetet, wobei es einen Typ "dynamic" gibt, der eine dynamische Typprüfung zur Laufzeit erlaubt.
 * Dart kann prozedural programmiert werden: Definitionen von Funktionen.
 * Größere Projekte werden in Module zerteilt, die in einem Sourcecode-Baum organisiert werden.
 * Dart kann objektorientiert genutzt werden, es wird die übliche Semantik von Klassen mit Vererbung und Kapselung verwendet.
 * Dart kennt Interfaces.
 * Dart kennt generische Typen.
-* In Dart kann elegant funktional programmiert werden: Aufrufketten von Methoden erlauben die Formulierung mittels eines einzigen Ausdrucks, die Containertypen besitzen typische Methoden wie eachOther(), first(), map().
+* In Dart kann elegant funktional programmiert werden: Aufrufketten von Methoden erlauben die Formulierung mittels eines einzigen Ausdrucks, die Containertypen besitzen typische Methoden wie forEach(), first(), map(), reduce(). Siehe [[Funktionale Programmierung]]
 * Dart-Scripte können mittels Interpreter direkt ausgeführt werden, oder für eine der angebotenen Plattformen kompiliert werden.
 
 = Arbeitsmittel =
@@ -32,6 +32,7 @@ Die meisten Beispiele können auf https://dartpad.pad ausprobiert werden. Es bra
 
 = Kapitelübersicht =
 
+* [[Sound Null Safety]]
 * [[Prozedurale Programmierung]]
 * [[Objektorientierung]]
 * [[Funktionale Programmierung]]
