@@ -81,15 +81,13 @@ void main(){
 Für Klassen können auch Variablen und Methoden definiert werden, die ohne Instanz einer Klasse auskommen.
 Als Beispiel dient die Implementierung des '''Singleton'''-Designpatterns:
 <pre>class Cache {
-  List<String> list;
-  static Cache instance;
+  final List<String>;
+  static Cache? instance;
   static void init(){
-    instance = Cache._internal();
+    instance = Cache._internal([]);
   }
   factory Cache() => instance;
-  Cache._internal(){
-    list = <String>[]; 
-  }
+  Cache._internal(this.list);
   void add(String s) => list.add(s);
   void out(){
     list.forEach(print);
