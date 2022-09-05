@@ -2,6 +2,6 @@
 * [[Prozedurale Programmierung]]
 * [[Objektorientierung]]
 * [[Funktionale Programmierung]]
-* [[Sound Nullable]]
+* [[Sound Null Safety]]
 * [[Module und Pakete]]
 
